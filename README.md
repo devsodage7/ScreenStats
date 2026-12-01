@@ -1,6 +1,20 @@
-# ScreenStats
+![ScreenStats: screen FPS and hardware readings at a glance](assets/banner.svg)
 
-A compact Windows 11 overlay for the clock, CPU and GPU readings, RAM use, and screen FPS. It sits at the top of the primary screen, lets clicks pass through, and fades when the pointer moves over it.
+**See how often your screen actually changes.** ScreenStats is a compact Windows 11 overlay for screen FPS, CPU and GPU readings, RAM use, and the clock. The bar sits at the top of the primary display, lets clicks pass through, and fades under the pointer.
+
+[Download v0.1.0 Preview](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0) · [![Windows package build](https://github.com/devsodage7/ScreenStats/actions/workflows/build.yml/badge.svg)](https://github.com/devsodage7/ScreenStats/actions/workflows/build.yml)
+
+## Live overlay
+
+**Idle desktop**
+
+![ScreenStats showing 0 FPS over a still desktop](assets/screenstats-idle.png)
+
+**With an animation running**
+
+![ScreenStats showing 62 FPS during an animation](assets/screenstats-motion.png)
+
+Both screenshots are from the running development overlay on a plain test background.
 
 ## Run
 
@@ -29,5 +43,15 @@ On Windows 11 x64, open Windows PowerShell in the repository and run:
 The build uses the Windows .NET Framework compiler and puts `ScreenStats.exe`, the versioned ZIP and its SHA-256 checksum in `dist\`. Change the product version in `src\AssemblyInfo.cs` before preparing a new release.
 
 In GitHub Actions, run **Build Windows package** and download its artifact. Attach the versioned ZIP and checksum to the matching GitHub release.
+
+## Git check
+
+Enable the optional pre-commit hook for this clone:
+
+```powershell
+git config --local core.hooksPath .githooks
+```
+
+It checks staged whitespace and catches files such as local signing keys or `dist\` output even if they are force-added.
 
 See [the reference notes](docs/RE-FINDINGS.md) for how ScreenStats differs from Open Perf HUD.

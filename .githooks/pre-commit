@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+git diff --cached --check
+
+if ! git diff --cached --quiet --diff-filter=ACMRT -- \
+    ':(icase,glob)**/.env' ':(icase,glob)**/.env.*' \
+    ':(icase,glob)**/.secrets' ':(icase,glob)**/.secrets/**' \
+    ':(icase,glob)**/*.pfx' ':(icase,glob)**/*.p12' ':(icase,glob)**/*.snk' \
+    ':(icase,glob)**/dist/**' ':(icase,glob)**/bin/**' \
+    ':(icase,glob)**/obj/**' ':(icase,glob)**/node_modules/**'; then
+    printf '%s\n' 'ScreenStats: remove local secrets, signing keys, or generated files from the staged changes.' >&2
+    exit 1
+fi
