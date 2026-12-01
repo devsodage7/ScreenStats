@@ -4,7 +4,7 @@ A compact Windows 11 overlay for the clock, CPU and GPU readings, RAM use, and s
 
 ## Run
 
-1. Download the `ScreenStats-v*-win-x64.zip` release and extract it.
+1. Download `ScreenStats-v*-win-x64.zip` from [GitHub Releases](https://github.com/devsodage7/ScreenStats/releases) and extract it.
 2. Double-click `ScreenStats.exe`. No installer or terminal is needed.
 3. Use the **Screen Stats** tray icon to hide or show the bar, start it at sign-in, or quit.
 
