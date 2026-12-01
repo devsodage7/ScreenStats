@@ -1,0 +1,30 @@
+name: Build Windows package
+
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build portable release
+        shell: powershell
+        run: .\Build.ps1
+      - name: Upload ZIP and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: ScreenStats-win-x64
+          path: |
+            dist/ScreenStats-v*-win-x64.zip
+            dist/ScreenStats-v*-win-x64.zip.sha256
+          if-no-files-found: error

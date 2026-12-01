@@ -1,0 +1,13 @@
+dist/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+node_modules/
+.env
+.env.*
+.secrets
+*.pfx
+*.p12
+*.snk
