@@ -1,3 +1,6 @@
+# Local-only files
+build/
+
 dist/
 bin/
 obj/
